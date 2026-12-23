@@ -1,0 +1,43 @@
+@page "/"
+
+<SiteTitle Title="Software for developers and businesses" Path="/"
+           Description="Meet Megabit, the Croatian software company behind Blazorise and Mink. Explore our products and custom .NET development services." />
+
+<Container>
+    <section class="hero">
+        <Row Flex="Flex.AlignItems.Center">
+            <Column ColumnSize="ColumnSize.Is12.Is6.OnDesktop">
+                <Div Class="eyebrow" Flex="Flex.AlignItems.Center" Gap="Gap.Is2" Margin="Margin.Is3.FromBottom">
+                    <Icon aria-hidden="true" Name="@MaterialIcons.LocationOn" /> Croatia <Span>•</Span> Est. 2010
+                </Div>
+                <Heading1>Software for<br />developers and<br /><Span TextColor="TextColor.Primary">businesses.</Span></Heading1>
+                <Paragraph Class="intro" Margin="Margin.Is4.OnY">
+                    We’re Megabit, the team behind Blazorise and Mink. We build developer tools, business software, and custom .NET solutions.
+                </Paragraph>
+                <Div Flex="Flex.Wrap" Gap="Gap.Is3" Padding="Padding.Is2.FromTop">
+                    <Button Type="ButtonType.Link" To="/portfolio" Class="action" Color="Color.Primary">Explore our work</Button>
+                    <Button Type="ButtonType.Link" To="/services" Class="action secondary" Outline>Our services</Button>
+                </Div>
+            </Column>
+            <Column ColumnSize="ColumnSize.Is12.Is6.OnDesktop">
+                <SoftwareStack />
+            </Column>
+        </Row>
+    </section>
+</Container>
+
+<section class="wash rule">
+    <Container Padding="Padding.Is5.OnY">
+        <Div Flex="Flex.AlignItems.Center.JustifyContent.Between.Wrap" Gap="Gap.Is2" Margin="Margin.Is4.FromBottom">
+            <Heading2 Margin="Margin.Is0">Our products</Heading2>
+            <Anchor To="/portfolio" Class="more">View portfolio <Icon aria-hidden="true" Name="@MaterialIcons.ArrowForward" /></Anchor>
+        </Div>
+        <Products />
+    </Container>
+</section>
+<Container Padding="Padding.Is5.OnY">
+    <Heading2 Margin="Margin.Is4.FromBottom">How we can help</Heading2>
+    <ServicesList />
+    <Anchor To="/services" Class="more">Explore services <Icon aria-hidden="true" Name="@MaterialIcons.ArrowForward" /></Anchor>
+</Container>
+<ContactBanner />

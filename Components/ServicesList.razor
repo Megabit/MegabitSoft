@@ -1,0 +1,19 @@
+<Row>
+    @foreach (var service in Services)
+    {
+        <Column @key="service.Title" ColumnSize="ColumnSize.Is12.Is4.OnDesktop" Margin="Margin.Is4.FromBottom">
+            <Icon aria-hidden="true" Name="@service.Icon" TextColor="TextColor.Primary" IconSize="IconSize.x2" />
+            <Heading3 Margin="Margin.Is3.FromTop.Is2.FromBottom">@service.Title</Heading3>
+            <Paragraph Margin="Margin.Is0">@service.Detail</Paragraph>
+        </Column>
+    }
+</Row>
+
+@code {
+    private static readonly (string Icon, string Title, string Detail)[] Services =
+    [
+        (MaterialIcons.Code, "Custom development", "We build .NET web applications and connect them to the systems your business already uses."),
+        (MaterialIcons.Widgets, "Blazorise integration", "We adapt components to your design system, migrate existing screens, and develop new features with your team."),
+        (MaterialIcons.Forum, "Expert support", "Work directly with our engineers to diagnose UI problems, review code, or train your team in Blazor.")
+    ];
+}

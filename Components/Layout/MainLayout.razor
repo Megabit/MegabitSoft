@@ -1,0 +1,52 @@
+@inherits LayoutComponentBase
+
+<Blazorise.Layout Height="Height.Auto">
+    <LayoutHeader Class="top" role="banner">
+        <Container Flex="Flex.AlignItems.Center.JustifyContent.Between.Wrap" Padding="Padding.Is3.OnY">
+            <Brand />
+            <Div Class="navigation" Flex="Flex.AlignItems.Center.JustifyContent.Between" role="navigation" aria-label="Main">
+                @foreach (var link in Menu)
+                {
+                    <NavLink @key="link.Path" href="@link.Path" Match="NavLinkMatch.All">@link.Label</NavLink>
+                }
+            </Div>
+            <Button Type="ButtonType.Link" To="/contact" Class="action dark">Get in touch</Button>
+        </Container>
+    </LayoutHeader>
+    <LayoutContent>
+        @Body
+    </LayoutContent>
+    <LayoutFooter Class="foot" role="contentinfo" Padding="Padding.Is5.OnY">
+        <Container>
+            <Row>
+                <Column ColumnSize="ColumnSize.Is12.Is6.OnTablet" Margin="Margin.Is4.FromBottom">
+                    <Brand />
+                    <Paragraph Margin="Margin.Is3.FromTop.Is0.FromBottom">Megabit d.o.o.<br />Hrvojeva 11, 21204 Dugopolje, Croatia</Paragraph>
+                </Column>
+                <Column ColumnSize="ColumnSize.Is6.Is3.OnTablet" Flex="Flex.Column" Gap="Gap.Is2">
+                    <Strong>Company</Strong>
+                    @foreach (var link in Menu)
+                    {
+                        <Anchor @key="link.Path" To="@link.Path">@link.Label</Anchor>
+                    }
+                    <Anchor To="/contact">Contact</Anchor>
+                </Column>
+                <Column ColumnSize="ColumnSize.Is6.Is3.OnTablet" Flex="Flex.Column" Gap="Gap.Is2">
+                    <Strong>Products</Strong>
+                    <Anchor To="https://blazorise.com/">Blazorise <Icon aria-hidden="true" Name="@MaterialIcons.ArrowOutward" /></Anchor>
+                    <Anchor To="https://mink.biz/">Mink <Icon aria-hidden="true" Name="@MaterialIcons.ArrowOutward" /></Anchor>
+                </Column>
+            </Row>
+            <Div Flex="Flex.Wrap.AlignItems.Center" Gap="Gap.Is3" Margin="Margin.Is4.FromTop" Padding="Padding.Is4.FromTop" Class="rule">
+                <Small Margin="Margin.IsAuto.FromEnd">© @DateTime.UtcNow.Year Megabit d.o.o.</Small>
+                <Anchor To="/privacy">Privacy</Anchor>
+                <Anchor To="/terms">Terms</Anchor>
+            </Div>
+        </Container>
+    </LayoutFooter>
+</Blazorise.Layout>
+
+@code {
+    private static readonly (string Path, string Label)[] Menu =
+        [("/", "Home"), ("/services", "Services"), ("/portfolio", "Portfolio"), ("/about", "About")];
+}

@@ -1,0 +1,108 @@
+<svg class="stack" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="top" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#fffdfd"/><stop offset="1" stop-color="#f6edf4"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#ece7ed"/><stop offset=".46" stop-color="#fdfafd"/><stop offset=".56" stop-color="#ddd6df"/><stop offset="1" stop-color="#b8aebd"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".35" y2="1">
+      <stop stop-color="#ffb4db"/><stop offset=".5" stop-color="#a40062"/><stop offset="1" stop-color="#ed459d"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#ad0062"/><stop offset=".46" stop-color="#d71886"/><stop offset=".56" stop-color="#920055"/><stop offset="1" stop-color="#650039"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#241f2b"/><stop offset="1" stop-color="#605368"/>
+    </linearGradient>
+    <linearGradient id="navy">
+      <stop stop-color="#332f39"/><stop offset=".45" stop-color="#4a434e"/><stop offset=".56" stop-color="#1c1720"/><stop offset="1" stop-color="#312a34"/>
+    </linearGradient>
+    <filter id="blur" x="-35%" y="-50%" width="170%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+    <pattern id="grid" width="72" height="38" patternUnits="userSpaceOnUse">
+      <path d="M0 0 72 38M0 38 72 0" stroke="#ded4df" stroke-width=".8"/>
+      <circle cx="36" cy="19" r="1.7" fill="#c6afbf"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".6" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="field"><ellipse cx="320" cy="278" rx="340" ry="274" fill="url(#fade)"/></mask>
+    <path id="plate" d="M-193-12-24-102Q0-115 24-102L193-12Q216 0 193 12L24 102Q0 115-24 102L-193 12Q-216 0-193-12Z"/>
+    <path id="side" d="M-204.5 0v23q0 6 11.5 12l169 90q24 13 48 0l169-90q11.5-6 11.5-12V0Z"/>
+    <g id="cube" stroke="#780045" stroke-width="1.3">
+      <path d="M-25-13 0-26 25-13 0 1Z" fill="#ff85bf"/>
+      <path d="M-25-13 0 1v28l-25-14Z" fill="url(#blue)"/>
+      <path d="M25-13 0 1v28l25-14Z" fill="#96005a"/>
+      <path d="M-24-13 0 1l24-14M0 1v26" stroke="#ffb1d7"/>
+    </g>
+    <path id="cross" d="M-6 0H6M0-6V6" stroke="#c14588" stroke-width="2"/>
+    <g id="lights" fill="#ffc5e6">
+      <circle r="3"/><circle cx="13" cy="7" r="3"/><circle cx="26" cy="14" r="3"/>
+    </g>
+    <path id="vents" d="M0 0v9m7-13v9m7-13v9m7-13v9m7-13v9m7-13v9m7-13v9" stroke-width="2.4"/>
+  </defs>
+
+  <path fill="url(#grid)" mask="url(#field)" d="M0 0H640V540H0Z"/>
+  <g stroke="#ce76a9" stroke-width="1.6" stroke-dasharray="5 6">
+    <path d="M20 276 320 116 619 276 320 436Z"/>
+    <path d="M107 123v111l104 56m238-98 92-49V91M114 390v-64l72-38m258 97 107-57v-72"/>
+    <path d="M320 16v504M41 145l560 298M600 145 38 444" opacity=".55"/>
+  </g>
+  <g fill="#9e005d">
+    <circle cx="20" cy="276" r="4"/><circle cx="619" cy="276" r="4"/>
+    <circle cx="107" cy="234" r="4"/><circle cx="541" cy="143" r="4"/>
+    <circle cx="114" cy="326" r="4"/><circle cx="551" cy="328" r="4"/>
+    <circle cx="320" cy="516" r="4"/>
+  </g>
+  <use href="#cross" x="195" y="46"/><use href="#cross" x="38" y="355"/>
+  <use href="#cross" x="596" y="196"/><use href="#cross" x="440" y="476"/>
+
+  <!-- Floating software layers -->
+  <g transform="translate(320 353)">
+    <use href="#plate" y="39" fill="#6d516a" opacity=".26" filter="url(#blur)"/>
+    <use href="#side" fill="url(#navy)" stroke="#1c1720" stroke-width="2"/>
+    <use href="#plate" fill="url(#base)" stroke="#232026" stroke-width="2"/>
+    <use href="#plate" transform="scale(.966)" stroke="#b3a5bb"/>
+    <use href="#lights" x="-165" y="40"/>
+    <use href="#vents" x="113" y="62" stroke="#96859f"/>
+    <use href="#plate" y="-25" fill="#1f1720" filter="url(#blur)" opacity=".84"/>
+  </g>
+  <g transform="translate(320 255)">
+    <use href="#side" fill="url(#rim)" stroke="#750045" stroke-width="2"/>
+    <use href="#plate" fill="url(#blue)" stroke="#780044" stroke-width="2"/>
+    <use href="#plate" transform="scale(.96)" stroke="#ffbadd" stroke-width="1.6"/>
+    <use href="#plate" transform="scale(.84)" stroke="#ffd7ed" stroke-dasharray="6 5"/>
+    <use href="#lights" x="-165" y="40"/>
+    <use href="#vents" x="113" y="62" stroke="#ed7fb9"/>
+    <use href="#plate" y="-28" fill="#65003d" filter="url(#blur)" opacity=".55"/>
+  </g>
+  <g transform="translate(320 154)">
+    <use href="#side" fill="url(#edge)" stroke="#4b3b4b" stroke-width="2"/>
+    <use href="#plate" fill="url(#top)" stroke="#4b3b4b" stroke-width="2"/>
+    <use href="#plate" transform="scale(.95)" stroke="#e8e1e9" stroke-width="2"/>
+    <use href="#vents" x="113" y="62" stroke="#695d69"/>
+    <g fill="#a40062"><circle cx="-165" cy="40" r="3.3"/><circle cx="-152" cy="47" r="3.3"/><circle cx="-139" cy="54" r="3.3"/></g>
+    <image href="@Assets["megabit-icon.svg"]" width="132" height="132" transform="matrix(1.7 .9 -1.7 .9 0 -119)" />
+  </g>
+
+  <!-- Code window, data store, and peripheral modules -->
+  <g transform="matrix(1 -.36 0 1 43 90)" stroke="#483e4b" stroke-width="2">
+    <rect x="7" y="6" width="103" height="85" rx="12" fill="#cec1d1"/>
+    <rect width="103" height="85" rx="12" fill="url(#top)"/>
+    <path d="M0 21H103"/>
+    <path d="M12 11h.2m8 0h.2m8 0h.2" stroke="#b7046b" stroke-width="4.5"/>
+    <path d="m35 40-14 12 14 12m34-24 14 12-14 12M57 35 46 69" stroke="#9e005d" stroke-width="5.5"/>
+  </g>
+  <g transform="translate(553 367)" stroke="#483e4b" stroke-width="2">
+    <ellipse rx="46" ry="19" cy="62" fill="#7e526b" opacity=".25" stroke="none" filter="url(#blur)"/>
+    <path d="M-45 0v62a45 17 0 0 0 90 0V0" fill="url(#edge)"/>
+    <path d="M-45 24a45 17 0 0 0 90 0m-90 19a45 17 0 0 0 90 0"/>
+    <ellipse rx="45" ry="17" fill="url(#top)"/>
+    <ellipse rx="34" ry="11" stroke="#e2d9e3"/>
+    <path d="M-31 23v.2m0 20v.2m0 19v.2" stroke="#9e005d" stroke-width="5"/>
+  </g>
+  <use href="#cube" transform="translate(541 80) scale(1.13)"/>
+  <use href="#cube" transform="translate(114 407) scale(.93)"/>
+  <use href="#cube" transform="translate(56 196) scale(.43)"/>
+  <use href="#cube" transform="translate(498 464) scale(.44)"/>
+</svg>

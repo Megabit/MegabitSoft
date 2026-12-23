@@ -1,0 +1,29 @@
+<Container Class="legal" Padding="Padding.Is5.OnY">
+    <article>
+        <Div Class="eyebrow" Margin="Margin.Is3.FromBottom">Megabit d.o.o. · 23 December 2026</Div>
+        <Heading1>@Title</Heading1>
+        <Paragraph Class="intro" Margin="Margin.Is4.OnY">@Summary</Paragraph>
+        <Row>
+            <Column ColumnSize="ColumnSize.Is12.Is4.OnDesktop">
+                <Div Class="contents" Flex="Flex.Column" Gap="Gap.Is2" role="navigation" aria-label="On this page">
+                    <Strong>On this page</Strong>
+                    @foreach (var section in Sections)
+                    {
+                        <Anchor @key="section.Id" To="@($"{Path}#{section.Id}")">@section.Title</Anchor>
+                    }
+                </Div>
+            </Column>
+            <Column ColumnSize="ColumnSize.Is12.Is8.OnDesktop">
+                @ChildContent
+            </Column>
+        </Row>
+    </article>
+</Container>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Summary { get; set; } = "";
+    [Parameter, EditorRequired] public string Path { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<(string Id, string Title)> Sections { get; set; } = [];
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+}

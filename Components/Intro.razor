@@ -1,0 +1,11 @@
+<Div Padding="Padding.Is5.OnY">
+    <Div Class="eyebrow" Margin="Margin.Is3.FromBottom">@Label</Div>
+    <Heading1>@Title<Span TextColor="TextColor.Primary">.</Span></Heading1>
+    <Paragraph Class="intro" Margin="Margin.Is3.FromTop.Is0.FromBottom">@ChildContent</Paragraph>
+</Div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+}

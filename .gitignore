@@ -1,0 +1,55 @@
+# .NET build, publish and package output
+[Bb]in/
+[Oo]bj/
+/artifacts/
+/publish/
+*.binlog
+*.nupkg
+*.snupkg
+
+# Visual Studio, Rider and ReSharper
+.vs/
+.idea/
+_ReSharper*/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Local VS Code settings and history
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.history/
+
+# Test results and coverage
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+coverage.*.xml
+coverage.*.json
+/coverage/
+
+# Local configuration, credentials and deployment profiles
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.p12
+*.publishsettings
+*.pubxml
+
+# Logs, temporary files and OS metadata
+[Ll]ogs/
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

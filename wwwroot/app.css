@@ -1,0 +1,91 @@
+/* Brand settings over the Material provider. */
+body {
+    --mui-primary: #9e005d;
+    --mui-primary-hover: #750045;
+    --mui-on-surface: #26232b;
+    --mui-font-family: Inter, sans-serif;
+    --line: #e9e5e9;
+    background: white;
+    color: var(--mui-on-surface);
+    font: 1rem/1.65 var(--mui-font-family);
+    letter-spacing: -.015em;
+}
+body .mui-container { width: min(91%, 1200px); max-width: none; }
+body :is(.mui-heading-1, .mui-heading-2, .mui-heading-3) { font-family: Manrope, sans-serif; font-weight: 800; color: var(--mui-on-surface); letter-spacing: -.045em; line-height: 1.15; }
+body .mui-heading-1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+body .mui-heading-2 { font-size: clamp(1.7rem, 3vw, 2.45rem); }
+body .mui-heading-3 { font-size: 1.4rem; letter-spacing: -.03em; }
+body p, .mui-layout-footer.foot { color: #5f5c69; }
+a { text-decoration: none; }
+p a { text-decoration: underline; text-underline-offset: .15em; color: var(--mui-primary); user-select: text; }
+.mui-card.product .mui-card-body { font-size: 1rem; line-height: 1.6; }
+.material-icons { font: normal 1.5rem/1 var(--mui-font-icon); display: inline-block; vertical-align: middle; letter-spacing: normal; font-feature-settings: "liga"; text-transform: none; white-space: nowrap; overflow: hidden; width: 1em; flex: none; }
+a:hover { text-decoration: underline; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #c8438e; outline-offset: 4px; }
+.top { border-bottom: 1px solid var(--line); }
+.brand img { width: 11.6rem; height: auto; }
+.navigation { width: min(38%, 22rem); }
+.navigation a, .foot a { color: inherit; font-weight: 550; }
+.navigation a { color: #44404a; padding-block: .45rem; border-bottom: 2px solid transparent; }
+.navigation a:is(.active,:hover) { color: var(--mui-primary); border-color: currentColor; text-decoration: none; }
+.action.mui-button {
+    --mui-btn-size: 3.25rem;
+    --mui-btn-padding: 1.4rem;
+    --mui-btn-font-size: 1rem;
+    --mui-btn-border-radius: .65rem;
+    font-weight: 600;
+}
+.action.dark { --mui-btn-size: 2.8rem; --mui-btn-font-size: .94rem; --mui-btn-bg: var(--mui-on-surface); --mui-btn-color: white; }
+.action.secondary { --mui-btn-border-color: #c9c4cb; --mui-btn-color: var(--mui-on-surface); }
+.action:hover { text-decoration: none; }
+.action:is(.dark,.mui-button-primary):hover { background-color: var(--mui-primary-hover); color: white; }
+.more i, .eyebrow i, .foot i { font-size: 1.25em; }
+.foot { border-top: 1px solid var(--line); font-size: .94rem; }
+.foot strong { color: var(--mui-on-surface); }
+
+.hero { padding-block: clamp(3rem, 5vw, 5rem); }
+.hero .mui-heading-1 { font-size: clamp(2rem, 5.12vw, 4.35rem); line-height: 1.09; letter-spacing: -.055em; }
+.eyebrow { color: var(--mui-primary); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+.intro { font-size: clamp(1.06rem, 1.43vw, 1.24rem); max-width: 46rem; line-height: 1.6; }
+.hero .intro { max-width: 32rem; }
+.stack { width: 100%; aspect-ratio: 640/540; }
+.rule { border-top: 1px solid var(--line); }
+.wash { background: #faf9fb; }
+.more { display: inline-flex; gap: .45em; align-items: center; font-weight: 600; color: var(--mui-primary); }
+.product { box-shadow: none; overflow: hidden; border: 1px solid var(--line); border-radius: 1.2rem; }
+.product.blazorise { background: linear-gradient(120deg, #fcfaff, #eee6ff); border-color: #e2d9fb; }
+.product.mink { background: linear-gradient(120deg, #f8fffe, #dff6f4); border-color: #cde8e8; }
+.product .mui-heading-3 { font-size: 1.85rem; }
+.product h3 img { height: 2.45rem; }
+.product .more::after { content: ""; position: absolute; inset: 0; }
+.product .more:focus-visible::after { outline: 3px solid var(--mui-primary); outline-offset: -4px; }
+.product:hover { border-color: var(--mui-primary); }
+
+.legal .contents { margin-bottom: 2rem; }
+.legal .mui-heading-2 { font-size: 1.65rem; margin-block: 2.5rem 1rem; scroll-margin-top: 1rem; }
+.legal .mui-heading-2:first-child { margin-top: 0; }
+.legal .contents a, .mui-card a { user-select: text; }
+.legal .mui-heading-3 { margin-top: 1.5rem; font-size: 1.2rem; }
+.legal p { margin-block: 1rem; overflow-wrap: anywhere; }
+.legal .contents a { color: var(--mui-primary); }
+.mui-table { --mui-table-cell-padding-x: .5rem; overflow-wrap: anywhere; }
+@media (min-width: 600px) and (max-width: 959.98px) {
+    .hero .intro { max-width: 40rem; }
+}
+@media (min-width: 960px) {
+    .contents { position: sticky; top: 2rem; }
+}
+@media (max-width: 767.98px) {
+    .navigation { order: 3; width: 100%; margin-top: .75rem; font-size: .93rem; }
+    .brand img { width: min(41vw, 10rem); }
+    .action.mui-button { --mui-btn-padding: 1rem; --mui-btn-font-size: .9rem; }
+}
+@media (max-width: 959.98px) {
+    .hero .mui-heading-1 { font-size: clamp(2rem, 10.6vw, 3.6rem); }
+    .stack { display: block; max-width: 28rem; margin: 2rem auto 0; }
+    .hero { padding-block: 2.5rem 1.5rem; }
+}
+@media (max-width: 390px), (min-width: 768px) and (max-width: 885px) {
+    .action.mui-button { --mui-btn-padding: .7rem; --mui-btn-font-size: .85rem; }
+    .navigation { font-size: .85rem; }
+}

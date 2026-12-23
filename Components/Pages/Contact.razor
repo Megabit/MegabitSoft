@@ -1,0 +1,43 @@
+@page "/contact"
+
+<SiteTitle Title="Contact" Path="/contact"
+           Description="Contact Megabit about development projects, licensing, Blazorise or Mink support, and billing." />
+
+<Container>
+    <Intro Label="Contact" Title="Get in touch">
+        For a new project, tell us what you’re building, who will use it, and where you need help. For product support, include the product version and steps to reproduce the issue.
+    </Intro>
+    <Row Padding="Padding.Is4.FromBottom">
+        <Column ColumnSize="ColumnSize.Is12.Is7.OnDesktop">
+            @foreach (var contact in Contacts)
+            {
+                <Div @key="contact.Email" Class="rule" Padding="Padding.Is4.OnY">
+                    <Heading3>@contact.Topic</Heading3>
+                    <Anchor To="@($"mailto:{contact.Email}")" Class="more" Margin="Margin.Is2.FromTop">
+                        @contact.Email <Icon aria-hidden="true" Name="@MaterialIcons.ArrowOutward" />
+                    </Anchor>
+                </Div>
+            }
+        </Column>
+        <Column ColumnSize="ColumnSize.Is12.Is5.OnDesktop">
+            <Card Class="wash" Shadow="Shadow.None">
+                <CardBody Padding="Padding.Is4">
+                    <Heading3>Registered office</Heading3>
+                    <Paragraph>Megabit d.o.o.<br />Hrvojeva 11<br />21204 Dugopolje<br />Croatia</Paragraph>
+                    <Heading3 Margin="Margin.Is4.FromTop">Questions about a charge?</Heading3>
+                    <Paragraph>If your receipt names Paddle, use <Anchor To="https://paddle.net/">Paddle buyer support</Anchor>. For direct payments, send us the invoice reference. Keep card numbers, passwords, and private keys out of email.</Paragraph>
+                    <Anchor To="/terms#refunds" Class="more">Cancellations and refunds <Icon aria-hidden="true" Name="@MaterialIcons.ArrowForward" /></Anchor>
+                </CardBody>
+            </Card>
+        </Column>
+    </Row>
+</Container>
+
+@code {
+    private static readonly (string Topic, string Email)[] Contacts =
+    [
+        ("Projects, partnerships, and licensing", "commercial@blazorise.com"),
+        ("Blazorise support", "support@blazorise.com"),
+        ("Mink support and bank transfers", "info@mink.biz")
+    ];
+}

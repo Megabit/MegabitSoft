@@ -1,0 +1,31 @@
+<Row>
+    @foreach (var product in Items)
+    {
+        <Column @key="product.Name" ColumnSize="ColumnSize.Is12.Is6.OnTablet" Padding="Padding.Is2.OnY">
+            <Card Class="@($"product {product.Id}")" Height="Height.Is100">
+                <CardBody Padding="Padding.Is4">
+                    <Div Flex="Flex.AlignItems.Center.JustifyContent.Between">
+                        <Heading3 Flex="Flex.AlignItems.Center" Gap="Gap.Is2" Margin="Margin.Is0">
+                            <Image Source="@Assets[product.Logo]" Text="" />@product.Name
+                        </Heading3>
+                        <Icon aria-hidden="true" Name="@MaterialIcons.ArrowOutward" />
+                    </Div>
+                    <Paragraph Margin="Margin.Is3.FromTop.Is0.FromBottom">@product.Description</Paragraph>
+                    <Anchor To="@product.Url" Class="more" Margin="Margin.Is3.FromTop">Visit @product.Name <Icon aria-hidden="true" Name="@MaterialIcons.ArrowForward" /></Anchor>
+                </CardBody>
+                <Image Source="@Assets[$"{product.Id}-preview.svg"]" Text="" Width="Width.Is100" />
+            </Card>
+        </Column>
+    }
+</Row>
+
+@code {
+    private record Product(string Id, string Name, string Logo, string Url, string Description);
+    private static readonly Product[] Items =
+    [
+        new("blazorise", "Blazorise", "blazorise-small.svg", "https://blazorise.com/",
+            "A UI library for .NET developers. Build Blazor apps with over 100 components and your choice of CSS framework."),
+        new("mink", "Mink", "mink-icon.svg", "https://mink.biz/",
+            "Business software for Croatian companies. Turn quotes into invoices, send eInvoices, and track payments in one place.")
+    ];
+}
