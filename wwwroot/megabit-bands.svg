@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 226">
+  <defs>
+    <linearGradient id="heat" x1=".1" y1=".8" x2=".9" y2=".1">
+      <stop stop-color="#9e005d"/><stop offset=".46" stop-color="#ed087b"/><stop offset="1" stop-color="#ff994d"/>
+    </linearGradient>
+    <linearGradient id="cool" x1=".3" y1="1" x2=".9" y2="0">
+      <stop stop-color="#302039"/><stop offset=".5" stop-color="#64199a"/><stop offset="1" stop-color="#7452fc"/>
+    </linearGradient>
+  </defs>
+  <path fill="#333" d="M48 54 196 8 268 189 158 218Z"/>
+  <path fill="url(#heat)" d="M7 147Q150 54 299 15L325 95Q162 112 56 203Z"/>
+  <path fill="url(#cool)" d="M103 182 299 15 207 215Z"/>
+  <ellipse cx="172" cy="114" rx="164" ry="60" transform="rotate(-18 172 114)" fill="none" stroke="#0a0a11"/>
+  <circle cx="266" cy="134" r="6"/>
+</svg>

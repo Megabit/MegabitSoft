@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 560">
+  <defs>
+    <linearGradient id="indigo" x1=".22" y1="0" x2=".76" y2=".88">
+      <stop stop-color="#8267ff"/><stop offset=".49" stop-color="#5636bd"/><stop offset="1" stop-color="#262336"/>
+    </linearGradient>
+    <linearGradient id="flare" x1=".86" y1=".05" x2=".17" y2=".95">
+      <stop stop-color="#ffab49"/><stop offset=".37" stop-color="#ff475f"/><stop offset=".76" stop-color="#eb087c"/><stop offset="1" stop-color="#9e005d"/>
+    </linearGradient>
+    <linearGradient id="violet" x1=".94" y1=".45" x2=".06" y2=".68">
+      <stop stop-color="#7452fc"/><stop offset=".43" stop-color="#501998"/><stop offset="1" stop-color="#292237"/>
+    </linearGradient>
+    <linearGradient id="pink" x1=".8" y1=".14" x2=".04" y2=".94">
+      <stop stop-color="#9e005d"/><stop offset=".52" stop-color="#c50073"/><stop offset="1" stop-color="#ff2da0"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#321139"/><stop offset=".62" stop-color="#78096d"/><stop offset="1" stop-color="#c10aaa"/>
+    </linearGradient>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5"/>
+    </pattern>
+    <clipPath id="foreground"><rect y="211" width="660" height="349"/></clipPath>
+    <path id="spark" d="M0-15V15M-15 0H15M-11-11 11 11M-11 11 11-11" stroke="#08080b" stroke-width="4"/>
+  </defs>
+
+  <path d="M60 167h132v120H60zM456 300h144v120H456z" fill="url(#dots)"/>
+  <ellipse cx="327" cy="271" rx="310" ry="145" transform="rotate(-27 327 271)" stroke="#101016" stroke-width="1.5" fill="none"/>
+
+  <!-- Broad, folded bands around the Megabit mark -->
+  <path fill="url(#indigo)" d="M101 110 317 31 416 326 207 350Z"/>
+  <path fill="#333" d="M101 110 317 31 163 252Z"/>
+  <path fill="url(#fold)" d="m163 252 154-221 20 285Z"/>
+  <path fill="url(#violet)" d="M177 326C347 186 452 116 616 222L483 494C383 404 310 388 177 463Z"/>
+  <path fill="url(#fold)" d="M178 315C341 278 411 322 483 494L232 533Z"/>
+  <path fill="url(#flare)" d="M176 363C255 177 378 78 531 17L584 161C454 176 351 242 304 360Z"/>
+  <path fill="#ed2460" d="M531 17 481 180 584 161Z"/>
+  <path fill="url(#pink)" d="M24 371 419 201 245 512 76 471Z"/>
+  <path fill="url(#flare)" d="M24 371 417 187 186 406 76 471Z"/>
+  <path fill="url(#pink)" d="M24 371 186 406 76 471Z"/>
+
+  <g fill="none" stroke-width="1.5">
+    <path stroke="white" clip-path="url(#foreground)" d="M50.79 411.74A310 145 -27 0 0 603.21 130.26"/>
+    <path stroke="#151419" d="M134 478 200 508M144 472 210 502M154 466 220 496"/>
+  </g>
+  <circle cx="115" cy="246" r="7"/>
+  <circle cx="555" cy="279" r="8" fill="white"/>
+  <use href="#spark" x="85" y="71"/>
+  <use href="#spark" x="576" y="452"/>
+
+  <path d="M239 182H423V366H239Z" fill="#fff"/>
+</svg>

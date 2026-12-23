@@ -1,17 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 150">
-  <g fill="#fff" stroke="#b8dbda">
-    <rect x="94" y="24" width="302" height="160" rx="10" transform="rotate(-7 245 105)"/>
-    <rect x="119" y="8" width="302" height="170" rx="10"/>
-    <g fill="#074257" stroke="none">
-      <path d="M144 32h24v24h-24z"/>
-      <path d="M149 49v-7m7 7V38m7 11v-4" stroke="white" stroke-width="3"/>
-      <text x="395" y="50" text-anchor="end" font-family="Arial, sans-serif" font-weight="bold" font-size="16">RAČUN</text>
-    </g>
-    <path d="M145 73h250m-250 30h250m-250 30h250"/>
-    <path d="M147 88h82m-82 30h59m-59 30h97m75-60h29m-29 30h15m-15 30h31" stroke="#adcaca" stroke-width="7" stroke-linecap="round"/>
-    <rect x="358" y="79" width="109" height="43" rx="10" fill="#07596a"/>
-    <circle cx="381" cy="100" r="12" fill="#9cf4d0" stroke="none"/>
-    <path d="m376 100 4 4 7-8" stroke="#085968" stroke-width="2.5" fill="none"/>
-    <text x="400" y="105" font-family="Arial, sans-serif" font-size="14" font-weight="bold" stroke="none">Plaćeno</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280">
+  <defs>
+    <linearGradient id="sun" x1=".8" y1="0" x2=".4" y2="1">
+      <stop stop-color="#ffba48"/><stop offset=".48" stop-color="#ff614d"/><stop offset="1" stop-color="#e71970"/>
+    </linearGradient>
+    <linearGradient id="berry" x1=".5" y1="0" x2="1" y2=".9">
+      <stop stop-color="#512038"/><stop offset="1" stop-color="#c40371"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sun)" d="M37 89 251-47 270 258 85 213Z"/>
+  <path fill="url(#berry)" d="M20 197 265 48 246 302 125 297Z"/>
+  <path fill="url(#sun)" d="M39 255Q121 151 245 144L240 263 170 309Z"/>
+  <ellipse cx="149" cy="149" rx="147" ry="66" transform="rotate(-36 149 149)" fill="none" stroke="#111"/>
+  <path fill="#0c101b" d="M66 70h113v145l-14-9-14 9-14-9-14 9-14-9-14 9-14-9-15 9Z"/>
+  <path stroke="white" stroke-width="6" d="M82 89h43m-43 28h44m15 0h21m-80 17h30m29 0h21M82 151h39m20 0h21M82 181h26"/>
+  <path stroke="#989ca4" d="M82 103h80M82 165h80"/>
+  <circle cx="166" cy="185" r="34" fill="#0ff3c4" stroke="#0c101b" stroke-width="3"/>
+  <path stroke="#0c101b" stroke-width="7" fill="none" d="m148 185 13 12 23-25"/>
 </svg>

@@ -8,25 +8,30 @@
         <Row Flex="Flex.AlignItems.Center">
             <Column ColumnSize="ColumnSize.Is12.Is6.OnDesktop">
                 <Div Class="eyebrow" Flex="Flex.AlignItems.Center" Gap="Gap.Is2" Margin="Margin.Is3.FromBottom">
-                    <Icon aria-hidden="true" Name="@MaterialIcons.LocationOn" /> Croatia <Span>•</Span> Est. 2010
+                    Croatia <Span>•</Span> Est. 2010
                 </Div>
-                <Heading1>Software for<br />developers and<br /><Span TextColor="TextColor.Primary">businesses.</Span></Heading1>
+                <Heading1>Software for<br />developers and<br />businesses<Span Class="period">.</Span></Heading1>
                 <Paragraph Class="intro" Margin="Margin.Is4.OnY">
                     We’re Megabit, the team behind Blazorise and Mink. We build developer tools, business software, and custom .NET solutions.
                 </Paragraph>
                 <Div Flex="Flex.Wrap" Gap="Gap.Is3" Padding="Padding.Is2.FromTop">
-                    <Button Type="ButtonType.Link" To="/portfolio" Class="action" Color="Color.Primary">Explore our work</Button>
+                    <Button Type="ButtonType.Link" To="/portfolio" Class="action" Color="Color.Primary">
+                        Explore our work <Icon aria-hidden="true" Name="@MaterialIcons.ArrowForward" />
+                    </Button>
                     <Button Type="ButtonType.Link" To="/services" Class="action secondary" Outline>Our services</Button>
                 </Div>
             </Column>
             <Column ColumnSize="ColumnSize.Is12.Is6.OnDesktop">
-                <SoftwareStack />
+                <svg class="hero-art" viewBox="0 0 660 560" aria-hidden="true">
+                    <image href="@Assets["megabit-art.svg"]" width="660" height="560" />
+                    <image href="@Assets["megabit-icon.svg"]" x="257" y="200" width="148" height="148" />
+                </svg>
             </Column>
         </Row>
     </section>
 </Container>
 
-<section class="wash rule">
+<section class="wash">
     <Container Padding="Padding.Is5.OnY">
         <Div Flex="Flex.AlignItems.Center.JustifyContent.Between.Wrap" Gap="Gap.Is2" Margin="Margin.Is4.FromBottom">
             <Heading2 Margin="Margin.Is0">Our products</Heading2>
