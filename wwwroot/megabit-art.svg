@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 560">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #spark, ellipse { stroke: #e9dfea; }
+      circle { fill: #e9dfea; }
+    }
+  </style>
   <defs>
     <linearGradient id="indigo" x1=".22" y1="0" x2=".76" y2=".88">
       <stop stop-color="#8267ff"/><stop offset=".49" stop-color="#5636bd"/><stop offset="1" stop-color="#262336"/>

@@ -1,0 +1,20 @@
+<SiteTitle Title="@Post.Title" Description="@Summary" Path="@Post.Path" IsArticle />
+
+<Container Padding="Padding.Is5.OnY">
+    <article class="post">
+        <Anchor To="/blog">Company blog</Anchor>
+        <Heading1 Margin="Margin.Is3.OnY">@Post.Title</Heading1>
+        <Small>Megabit · <time datetime="@Post.IsoDate">@Post.DisplayDate</time></Small>
+        <Paragraph Class="intro" Margin="Margin.Is4.OnY">@Summary</Paragraph>
+        @ChildContent
+        <Div Border="Border.Is1.OnTop" Padding="Padding.Is4.FromTop" Margin="Margin.Is5.FromTop">
+            <ActionLink To="/blog">More stories from Megabit</ActionLink>
+        </Div>
+    </article>
+</Container>
+
+@code {
+    [Parameter, EditorRequired] public BlogPost Post { get; set; } = default!;
+    [Parameter, EditorRequired] public string Summary { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+}

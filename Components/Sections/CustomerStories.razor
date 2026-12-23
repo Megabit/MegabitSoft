@@ -1,0 +1,27 @@
+<Container Class="stories" Padding="Padding.Is5.OnY">
+    <Heading2 Margin="Margin.Is3.FromBottom">What teams say about Blazorise</Heading2>
+    <Row>
+        @foreach (var story in Stories)
+        {
+            <Column @key="story.Id" ColumnSize="ColumnSize.Is12.Is6.OnTablet" Margin="Margin.Is4.FromBottom">
+                <figure>
+                    <Image Source="@Assets[$"images/{story.Id}.svg"]" Text="@story.Company" Class="customer-logo" />
+                    <blockquote>“@story.Quote”</blockquote>
+                    <figcaption>@story.Speaker</figcaption>
+                </figure>
+                <ActionLink To="@($"/portfolio#{story.Id}")">Read the @story.Company case study</ActionLink>
+            </Column>
+        }
+    </Row>
+    <Anchor To="https://blazorise.com/customers">Full testimonials on Blazorise</Anchor>
+</Container>
+
+@code {
+    private static readonly (string Id, string Company, string Speaker, string Quote)[] Stories =
+    [
+        ("abp", "ABP", "Halil İbrahim Kalkan, ABP Framework",
+            "Blazorise is one of the most complete Blazor component libraries. It provides built-in solutions for all the essential UI requirements."),
+        ("pebble", "Pebble", "Cristian Recoseanu, Pebble",
+            "Blazorise has been a key framework which allowed us to quickly build new products while focusing on distinguishing features.")
+    ];
+}

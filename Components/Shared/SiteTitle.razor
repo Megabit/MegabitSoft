@@ -1,0 +1,32 @@
+<PageTitle>@Title | Megabit</PageTitle>
+<HeadContent>
+    <meta name="description" content="@Description" />
+    <link rel="canonical" href="@Canonical" />
+    <meta property="og:site_name" content="Megabit" />
+    <meta property="og:type" content="@(IsArticle ? "article" : "website")" />
+    <meta property="og:url" content="@Canonical" />
+    <meta property="og:title" content="@Title" />
+    <meta property="og:description" content="@Description" />
+    <meta property="og:image" content="@ShareImage" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@ShareImageAlt" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@Title" />
+    <meta name="twitter:description" content="@Description" />
+    <meta name="twitter:image" content="@ShareImage" />
+    <meta name="twitter:image:alt" content="@ShareImageAlt" />
+</HeadContent>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Description { get; set; } = "";
+    [Parameter, EditorRequired] public string Path { get; set; } = "";
+    [Parameter] public bool IsArticle { get; set; }
+
+    private const string Origin = "https://megabitsoft.com";
+    private string Canonical => Origin + Path;
+    private bool IsBlog => Path == "/blog" || IsArticle;
+    private string ShareImage => Origin + (IsBlog ? "/images/blog-share.png" : "/images/megabit-share.png");
+    private string ShareImageAlt => IsBlog ? "Stories from Megabit" : "Megabit — software for developers and businesses";
+}

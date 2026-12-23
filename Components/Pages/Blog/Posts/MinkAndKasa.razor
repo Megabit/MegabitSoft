@@ -1,0 +1,41 @@
+@attribute [Route( Url )]
+
+<BlogArticle Post="@Post"
+             Summary="Our experience developing business software for Croatian companies dates back to 2010. Over the years, we recognized two distinct ways businesses manage their sales, leading us to develop Mink and Kasa.">
+
+    <Paragraph>Since the early days of Megabit in 2010, we have worked with businesses across Croatia, helping them manage their everyday operations. Through years of working with business owners, cashiers, and accountants, we gained a better understanding of how businesses operate and where software can make their work easier.</Paragraph>
+    <Paragraph>One thing became particularly clear: not every sale follows the same process. Some transactions are completed in seconds, while others involve quotations, invoices, and payments spread across several weeks or even months. Although these processes often coexist within the same business, they require fundamentally different tools.</Paragraph>
+
+    <Heading2>Kasa: Built for everyday retail operations</Heading2>
+    <Paragraph>In a retail environment, speed and simplicity are essential. Customers expect to pay for their purchases quickly, while employees need reliable software that allows them to focus on serving customers rather than managing complicated processes.</Paragraph>
+    <Paragraph>This is where Kasa comes in. We designed it around the everyday needs of point-of-sale operations, including processing sales, issuing receipts, handling returns, and reviewing daily transactions.</Paragraph>
+    <Paragraph>Imagine a small print shop where a customer walks in to purchase a pack of envelopes. The cashier processes the sale, issues a receipt, and moves on to the next customer. At the end of the shift, they can review sales and returns before handing the register over to a colleague.</Paragraph>
+    <Paragraph>Every part of that experience needs to be straightforward, efficient, and reliable. That is the philosophy behind Kasa.</Paragraph>
+
+    <Heading2>Mink: Managing the entire lifecycle of a sale</Heading2>
+    <Paragraph>Not every business transaction happens at a cash register. Many businesses work with customers who request quotations, place larger orders, receive invoices, and make payments at a later date. Managing these relationships requires a different approach.</Paragraph>
+    <Paragraph>We developed <Anchor To="https://mink.biz/">Mink</Anchor> to simplify these processes and give businesses a clearer overview of their sales, invoices, customers, and payments.</Paragraph>
+    <Paragraph>Consider the same print shop receiving a request from a restaurant for 200 custom menus. Instead of completing an immediate sale, the business prepares a quotation. Once the customer accepts it, the quotation can be converted into an invoice without having to enter the same information again.</Paragraph>
+    <Paragraph>If the restaurant pays in installments, the business can record individual payments and keep track of the outstanding balance. Whether the transaction takes a few days or several months to complete, all the relevant information remains organized and accessible.</Paragraph>
+    <Paragraph>Rather than focusing on a single transaction, Mink is designed around the entire lifecycle of a sale, from the initial quotation to the final payment.</Paragraph>
+
+    <Heading2>Two products, different needs, shared experience</Heading2>
+    <Paragraph>Although Mink and Kasa serve different purposes, both products are built on the experience we have accumulated over years of developing business software and working directly with Croatian companies.</Paragraph>
+    <Paragraph>Instead of trying to accommodate every business process within a single application, we chose to build two focused products. Kasa prioritizes speed and simplicity at the point of sale, while Mink provides the flexibility and organization needed to manage longer and more complex business transactions.</Paragraph>
+    <Paragraph>Our goal with both products remains the same: to reduce the administrative burden on businesses, simplify their everyday work, and give them more time to focus on running their business.</Paragraph>
+
+    <ActionLink To="/portfolio">Explore Mink and Kasa in our portfolio</ActionLink>
+
+</BlogArticle>
+
+@code {
+    private const string Url = "/blog/mink-and-kasa";
+
+    public static BlogPost Post { get; } = new(
+        Path: Url,
+        Title: "Two products, two different ways of doing business",
+        Published: new DateOnly( 2026, 12, 23 ),
+        Category: "Our products",
+        Excerpt: "Years of developing business software taught us that not every sale follows the same process. That understanding led us to build two distinct products: Mink and Kasa.",
+        LinkText: "Discover the story behind Mink and Kasa" );
+}

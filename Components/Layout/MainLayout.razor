@@ -7,7 +7,7 @@
             <Div Class="navigation" Flex="Flex.AlignItems.Center.JustifyContent.Between" role="navigation" aria-label="Main">
                 @foreach (var link in Menu)
                 {
-                    <NavLink @key="link.Path" href="@link.Path" Match="NavLinkMatch.All">@link.Label</NavLink>
+                    <NavLink @key="link.Path" href="@link.Path" Match="@(link.Path == "/" ? NavLinkMatch.All : NavLinkMatch.Prefix)">@link.Label</NavLink>
                 }
             </Div>
             <Button Type="ButtonType.Link" To="/contact" Color="Color.Dark" Size="Size.Medium" TextWeight="TextWeight.SemiBold">Get in touch</Button>
@@ -48,5 +48,5 @@
 
 @code {
     private static readonly (string Path, string Label)[] Menu =
-        [("/", "Home"), ("/services", "Services"), ("/portfolio", "Portfolio"), ("/about", "About")];
+        [("/", "Home"), ("/services", "Services"), ("/portfolio", "Portfolio"), ("/about", "About"), ("/blog", "Blog")];
 }

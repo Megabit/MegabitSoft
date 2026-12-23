@@ -1,0 +1,30 @@
+@page "/blog"
+
+<SiteTitle Title="Company blog" Path="/blog"
+           Description="Stories from Megabit about the people behind Blazorise and the Croatian businesses we build Mink and Kasa for." />
+
+<Container>
+    <Intro Label="Company blog" Title="Stories from Megabit">
+        How we got started in Croatia, what we build and who we build it for.
+    </Intro>
+    @foreach (var post in Articles)
+    {
+        <article @key="post.Path">
+            <Div Padding="Padding.Is5.OnY" Border="Border.Is1.OnTop">
+                <Small TextColor="TextColor.Primary">@post.Category · <time datetime="@post.IsoDate">@post.DisplayDate</time></Small>
+                <Heading2 Margin="Margin.Is2.OnY">@post.Title</Heading2>
+                <Paragraph>@post.Excerpt</Paragraph>
+                <ActionLink To="@post.Path">@post.LinkText</ActionLink>
+            </Div>
+        </article>
+    }
+</Container>
+<ContactBanner />
+
+@code {
+    private static readonly BlogPost[] Articles =
+    [
+        Posts.HowBlazoriseBegan.Post,
+        Posts.MinkAndKasa.Post
+    ];
+}
