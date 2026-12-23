@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 
 <Blazorise.Layout Height="Height.Auto">
-    <LayoutHeader Class="top" role="banner">
+    <LayoutHeader Border="Border.Is1.OnBottom" role="banner">
         <Container Flex="Flex.AlignItems.Center.JustifyContent.Between.Wrap" Padding="Padding.Is3.OnY">
             <Brand />
             <Div Class="navigation" Flex="Flex.AlignItems.Center.JustifyContent.Between" role="navigation" aria-label="Main">
@@ -10,13 +10,13 @@
                     <NavLink @key="link.Path" href="@link.Path" Match="NavLinkMatch.All">@link.Label</NavLink>
                 }
             </Div>
-            <Button Type="ButtonType.Link" To="/contact" Class="action dark">Get in touch</Button>
+            <Button Type="ButtonType.Link" To="/contact" Color="Color.Dark" Size="Size.Medium" TextWeight="TextWeight.SemiBold">Get in touch</Button>
         </Container>
     </LayoutHeader>
     <LayoutContent>
         @Body
     </LayoutContent>
-    <LayoutFooter Class="foot" role="contentinfo" Padding="Padding.Is5.OnY">
+    <LayoutFooter Background="Background.Light" Border="Border.Is1.OnTop" role="contentinfo" Padding="Padding.Is5.OnY">
         <Container>
             <Row>
                 <Column ColumnSize="ColumnSize.Is12.Is6.OnTablet" Margin="Margin.Is4.FromBottom">
@@ -37,7 +37,7 @@
                     <Anchor To="https://mink.biz/">Mink <Icon aria-hidden="true" Name="@MaterialIcons.ArrowOutward" /></Anchor>
                 </Column>
             </Row>
-            <Div Flex="Flex.Wrap.AlignItems.Center" Gap="Gap.Is3" Margin="Margin.Is4.FromTop" Padding="Padding.Is4.FromTop" Class="rule">
+            <Div Flex="Flex.Wrap.AlignItems.Center" Gap="Gap.Is3" Margin="Margin.Is4.FromTop" Padding="Padding.Is4.FromTop" Border="Border.Is1.OnTop">
                 <Small Margin="Margin.IsAuto.FromEnd">© @DateTime.UtcNow.Year Megabit d.o.o.</Small>
                 <Anchor To="/privacy">Privacy</Anchor>
                 <Anchor To="/terms">Terms</Anchor>

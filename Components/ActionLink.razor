@@ -1,0 +1,12 @@
+<Anchor To="@To" Stretched="@Stretched" Margin="@Margin" TextWeight="TextWeight.SemiBold"
+        Flex="Flex.InlineFlex.AlignItems.Center" Gap="Gap.Is1">
+    @ChildContent <Icon aria-hidden="true" Name="@IconName" />
+</Anchor>
+
+@code {
+    [Parameter, EditorRequired] public string To { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string IconName { get; set; } = MaterialIcons.ArrowForward;
+    [Parameter] public IFluentSpacing? Margin { get; set; }
+    [Parameter] public bool Stretched { get; set; }
+}

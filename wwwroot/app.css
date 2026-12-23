@@ -1,20 +1,13 @@
 /* Brand settings over the Material provider. */
 body {
-    --mui-primary: #9e005d;
-    --mui-primary-hover: #740044;
-    --mui-on-surface: #242424;
-    --mui-font-family: Inter, sans-serif;
-    --dark: #333;
-    --line: #e5e1e4;
+    --mui-outline-variant: #e5e1e4;
     --berry: linear-gradient(110deg, var(--mui-primary), #ed238d 60%, #ff634e);
-    background: white;
-    color: var(--mui-on-surface);
-    font: 1rem/1.65 var(--mui-font-family);
+    font-size: 1rem;
+    line-height: 1.65;
     letter-spacing: -.015em;
 }
 body .mui-container { width: min(91%, 1200px); max-width: none; }
 body :is(.mui-heading-1, .mui-heading-2, .mui-heading-3) {
-    font-family: var(--mui-font-family);
     font-weight: 720;
     color: var(--mui-on-surface);
     letter-spacing: -.045em;
@@ -30,10 +23,9 @@ p a { text-decoration: underline; text-underline-offset: .15em; color: var(--mui
 a:hover { text-decoration: underline; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid var(--mui-primary); outline-offset: 4px; }
 
-.top { background: white; color: var(--dark); border-bottom: 1px solid var(--line); }
 .brand img { display: block; width: min(41vw, 11.6rem); aspect-ratio: 5 / 1; }
 .navigation { width: min(42%, 23rem); }
-.navigation a, .foot a { color: inherit; font-weight: 500; }
+.navigation a, .mui-layout-footer a { color: inherit; font-weight: 500; }
 .navigation a { position: relative; padding-block: .45rem; }
 .navigation a:is(.active,:hover) { color: var(--mui-primary); text-decoration: none; }
 .navigation a.active::after {
@@ -43,39 +35,22 @@ a:focus-visible { outline: 3px solid var(--mui-primary); outline-offset: 4px; }
     height: 3px;
     background: var(--berry);
 }
-.mui-layout-footer.foot { background: #f8f7f8; color: #4a4749; font-size: .94rem; border-top: 1px solid var(--line); }
-.foot p { color: inherit; }
-.foot strong { color: var(--dark); }
-.foot a:hover { color: var(--mui-primary); }
-.action.mui-button {
-    --mui-btn-size: 3.25rem;
-    --mui-btn-padding: 1.5rem;
-    --mui-btn-font-size: 1rem;
-    --mui-btn-border-radius: 2rem;
-    gap: .65rem;
-    font-weight: 580;
-}
-.action.light { --mui-btn-bg: white; --mui-btn-color: var(--dark); }
-.action.dark { --mui-btn-bg: var(--dark); --mui-btn-color: white; }
-.contact-banner .action:focus-visible { outline-color: white; }
-.top .action { --mui-btn-size: 2.7rem; --mui-btn-font-size: .94rem; }
-.action.secondary { --mui-btn-border-color: #9c9ca3; --mui-btn-color: var(--mui-on-surface); }
-.action:hover { text-decoration: none; }
-.action:is(.dark,.mui-button-primary):hover { background-color: var(--mui-primary-hover); color: white; }
-.action:is(.secondary,.light):hover { background-color: #fcebf4; color: var(--mui-primary-hover); }
-.more { display: inline-flex; gap: .45em; align-items: center; font-weight: 600; color: var(--mui-primary); }
-.more i, .action i, .foot i { font-size: 1.25em; }
-.rule { border-top: 1px solid var(--line); }
-.wash { background: #f8f7f8; }
+.mui-layout-footer { color: #4a4749; font-size: .94rem; }
+.mui-layout-footer strong { color: var(--mui-dark); }
+.mui-layout-footer a:hover { color: var(--mui-primary); }
+
+body .mui-button-lg { --mui-btn-size: 3.25rem; }
+body .mui-button-md { --mui-btn-font-size: .94rem; }
+body .mui-button-outline-secondary { --mui-btn-color: var(--mui-on-surface); }
+.mui-button:hover { text-decoration: none; }
+.mui-button:is(.mui-button-dark,.mui-button-primary):hover { background-color: var(--mui-primary-hover); color: white; }
+.mui-button:is(.mui-button-outline-secondary,.mui-button-light):hover { background-color: #fcebf4; color: var(--mui-primary-hover); }
+a .material-icons { font-size: 1.25em; }
 
 .hero { padding-block: clamp(3rem, 4.4vw, 4.25rem); }
 .hero .mui-heading-1 { font-size: clamp(2rem, 5.3vw, 4.55rem); line-height: 1.055; letter-spacing: -.052em; }
-.period { color: var(--mui-primary); }
 .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: .6rem;
-    color: var(--dark);
+    color: var(--mui-dark);
     font: 600 .85rem/1.4 Consolas, monospace;
     text-transform: uppercase;
     letter-spacing: .075em;
@@ -84,24 +59,22 @@ a:focus-visible { outline: 3px solid var(--mui-primary); outline-offset: 4px; }
     content: "";
     width: 1.55rem;
     height: .85rem;
-    background: linear-gradient(120deg, var(--mui-primary) 50%, var(--dark) 50%);
+    background: linear-gradient(120deg, var(--mui-primary) 50%, var(--mui-dark) 50%);
     clip-path: polygon(32% 0, 60% 0, 28% 100%, 0 100%, 32% 0, 72% 0, 100% 0, 68% 100%, 40% 100%, 72% 0);
 }
 .intro { font-size: clamp(1.06rem, 1.43vw, 1.24rem); max-width: 46rem; line-height: 1.55; }
 .hero .intro { max-width: 32rem; text-wrap: balance; }
 .hero-art { display: block; width: 107%; margin-left: -3%; aspect-ratio: 660/560; }
-.page-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .page-art { width: 28%; aspect-ratio: 340/226; }
 
-.mui-card.product { container-type: inline-size; box-shadow: none; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: white; }
-.product .mui-card-body { display: flex; flex-direction: column; align-items: flex-start; font-size: 1rem; line-height: 1.55; width: 67%; }
-.product p { flex: 1; }
+.mui-card.product { container-type: inline-size; overflow: hidden; border-radius: 1rem; }
+.product .mui-card-body { font-size: 1rem; line-height: 1.55; width: 67%; }
 .product .mui-heading-3 { font-size: 1.9rem; }
 .product h3 img { height: 2.45rem; }
 .product-art { position: absolute; right: 0; bottom: 0; width: 37%; height: 100%; object-fit: cover; object-position: left center; }
 @container (max-width: 520px) {
     .product .mui-card-body { width: 100%; }
-    .product .more { min-height: 5rem; }
+    .product a { min-height: 5rem; }
     .product-art {
         width: min(37%, 7.1rem);
         height: auto;
@@ -109,18 +82,16 @@ a:focus-visible { outline: 3px solid var(--mui-primary); outline-offset: 4px; }
         clip-path: polygon(0 26%, 100% 0, 100% 100%, 0 100%);
     }
 }
-.product .more::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.product .more:focus-visible::after { outline: 3px solid var(--mui-primary); outline-offset: -4px; }
+.product a:focus-visible::after { outline: 3px solid var(--mui-primary); outline-offset: -4px; }
 .mui-card.product:hover { border-color: var(--mui-primary); }
 .service-icon { display: grid; width: 4rem; aspect-ratio: 1; place-items: center; }
-.service-icon i { color: white; background: var(--dark); padding: .35rem; box-sizing: content-box; }
+.service-icon i { padding: .35rem; box-sizing: content-box; }
 .development { background: var(--berry); clip-path: polygon(0 20%,85% 0,100% 80%,15% 100%); }
 .integration { background: linear-gradient(45deg,#9d158e,#7452fc); clip-path: polygon(0 0,100% 18%,85% 100%,0 87%); }
 .support { background: linear-gradient(45deg,#e71970,#ffab49); border-radius: 50%; }
 .contact-banner { background: linear-gradient(110deg, #372058, #701689 32%, var(--mui-primary) 55%, #ed205f 84%, #ff874c); }
-.contact-banner .mui-heading-2 { color: white; }
+.contact-banner a:focus-visible { outline-color: white; }
 
-.legal .contents { margin-bottom: 2rem; }
 .legal .mui-heading-2 { font-size: 1.65rem; margin-block: 2.5rem 1rem; scroll-margin-top: 1rem; }
 .legal .mui-heading-2:first-child { margin-top: 0; }
 .legal .contents a, .mui-card a { user-select: text; }
@@ -135,20 +106,17 @@ a:focus-visible { outline: 3px solid var(--mui-primary); outline-offset: 4px; }
     .hero .mui-row > * { width: 50%; flex-basis: 50%; }
     .hero .mui-heading-1 { font-size: 5.7vw; }
 }
-@media (max-width: 959.98px) {
-    .page-art { display: none; }
-}
 @media (max-width: 767.98px) {
     .hero .mui-heading-1 { font-size: clamp(2rem, 10.6vw, 3.6rem); }
     .hero-art { width: 100%; max-width: 28rem; margin: 2rem auto 0; }
     .hero { padding-block: 2.5rem 1.5rem; }
     .navigation { order: 3; width: 100%; margin-top: .75rem; font-size: .93rem; }
-    .action.mui-button { --mui-btn-padding: 1rem; --mui-btn-font-size: .9rem; }
+    body .mui-button { --mui-btn-padding: 1rem; --mui-btn-font-size: .9rem; }
 }
 @media (max-width: 350px) {
-    .hero .action i { display: none; }
+    .hero .mui-button i { display: none; }
 }
 @media (max-width: 390px), (min-width: 768px) and (max-width: 885px) {
-    .action.mui-button { --mui-btn-padding: .7rem; --mui-btn-font-size: .85rem; }
+    body .mui-button { --mui-btn-padding: .7rem; --mui-btn-font-size: .85rem; }
     .navigation { font-size: .85rem; }
 }

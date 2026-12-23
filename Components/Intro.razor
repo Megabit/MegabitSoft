@@ -1,10 +1,10 @@
-<Div Class="page-intro" Padding="Padding.Is5.OnY">
+<Div Flex="Flex.AlignItems.Center.JustifyContent.Between" Gap="Gap.Is5" Padding="Padding.Is5.OnY">
     <Div>
-        <Div Class="eyebrow" Margin="Margin.Is3.FromBottom">@Label</Div>
-        <Heading1>@Title<Span Class="period">.</Span></Heading1>
+        <Div Class="eyebrow" Flex="Flex.AlignItems.Center" Gap="Gap.Is1" Margin="Margin.Is3.FromBottom">@Label</Div>
+        <Heading1>@Title<Span TextColor="TextColor.Primary">.</Span></Heading1>
         <Paragraph Class="intro" Margin="Margin.Is3.FromTop.Is0.FromBottom">@ChildContent</Paragraph>
     </Div>
-    <Image Class="page-art" Source="@Assets["megabit-bands.svg"]" Text="" />
+    <Image Class="page-art" Source="@Assets["megabit-bands.svg"]" Text="" Display="Display.None.Block.OnDesktop" />
 </Div>
 
 @code {

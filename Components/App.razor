@@ -14,6 +14,27 @@
     <HeadOutlet />
 </head>
 <body>
-    <Routes />
+    <ThemeProvider Theme="@siteTheme">
+        <Routes />
+    </ThemeProvider>
 </body>
 </html>
+
+@code {
+    private readonly Theme siteTheme = new()
+    {
+        ColorOptions = new()
+        {
+            Primary = "#9e005d",
+            Secondary = "#9c9ca3",
+            Dark = "#333333",
+            Light = "#f8f7f8"
+        },
+        BodyOptions = new()
+        {
+            BackgroundColor = "#ffffff",
+            TextColor = "#242424",
+            FontOptions = new() { Family = "Inter, sans-serif" }
+        }
+    };
+}

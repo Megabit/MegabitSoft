@@ -1,11 +1,11 @@
 <Container Class="legal" Padding="Padding.Is5.OnY">
     <article>
-        <Div Class="eyebrow" Margin="Margin.Is3.FromBottom">Megabit d.o.o. · 23 December 2026</Div>
+        <Div Class="eyebrow" Flex="Flex.AlignItems.Center" Gap="Gap.Is1" Margin="Margin.Is3.FromBottom">Megabit d.o.o. · 23 December 2026</Div>
         <Heading1>@Title</Heading1>
         <Paragraph Class="intro" Margin="Margin.Is4.OnY">@Summary</Paragraph>
         <Row>
             <Column ColumnSize="ColumnSize.Is12.Is4.OnDesktop">
-                <Div Class="contents" Flex="Flex.Column" Gap="Gap.Is2" role="navigation" aria-label="On this page">
+                <Div Class="contents" Flex="Flex.Column" Gap="Gap.Is2" Margin="Margin.Is5.FromBottom" role="navigation" aria-label="On this page">
                     <Strong>On this page</Strong>
                     @foreach (var section in Sections)
                     {

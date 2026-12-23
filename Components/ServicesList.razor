@@ -3,7 +3,7 @@
     {
         <Column @key="service.Title" ColumnSize="ColumnSize.Is12.Is4.OnDesktop" Margin="Margin.Is4.FromBottom">
             <Div Class="@($"service-icon {service.Style}")">
-                <Icon aria-hidden="true" Name="@service.Icon" />
+                <Icon aria-hidden="true" Name="@service.Icon" TextColor="TextColor.White" Background="Background.Dark" />
             </Div>
             <Heading3 Margin="Margin.Is3.FromTop.Is2.FromBottom">@service.Title</Heading3>
             <Paragraph Margin="Margin.Is0">@service.Detail</Paragraph>

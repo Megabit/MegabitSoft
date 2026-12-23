@@ -2,13 +2,13 @@
     @foreach (var product in Items)
     {
         <Column @key="product.Name" ColumnSize="ColumnSize.Is12.Is6.OnTablet" Padding="Padding.Is2.OnY">
-            <Card Class="@($"product {product.Id}")" Height="Height.Is100">
-                <CardBody Padding="Padding.Is4">
+            <Card Class="product" Height="Height.Is100" Background="Background.White" Shadow="Shadow.Remove">
+                <CardBody Padding="Padding.Is4" Flex="Flex.Column.AlignItems.Start">
                     <Heading3 Flex="Flex.AlignItems.Center" Gap="Gap.Is2" Margin="Margin.Is0">
                         <Image Source="@Assets[product.Logo]" Text="" />@product.Name
                     </Heading3>
-                    <Paragraph Margin="Margin.Is3.FromTop.Is0.FromBottom">@product.Description</Paragraph>
-                    <Anchor To="@product.Url" Class="more" Margin="Margin.Is4.FromTop">Visit @product.Name <Icon aria-hidden="true" Name="@MaterialIcons.ArrowOutward" /></Anchor>
+                    <Paragraph Flex="Flex.Grow.Is1" Margin="Margin.Is3.FromTop.Is0.FromBottom">@product.Description</Paragraph>
+                    <ActionLink To="@product.Url" IconName="@MaterialIcons.ArrowOutward" Margin="Margin.Is4.FromTop" Stretched>Visit @product.Name</ActionLink>
                 </CardBody>
                 <Image Class="product-art" Source="@Assets[$"{product.Id}-preview.svg"]" Text="" />
             </Card>

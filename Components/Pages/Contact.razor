@@ -11,22 +11,20 @@
         <Column ColumnSize="ColumnSize.Is12.Is7.OnDesktop">
             @foreach (var contact in Contacts)
             {
-                <Div @key="contact.Email" Class="rule" Padding="Padding.Is4.OnY">
+                <Div @key="contact.Email" Border="Border.Is1.OnTop" Padding="Padding.Is4.OnY">
                     <Heading3>@contact.Topic</Heading3>
-                    <Anchor To="@($"mailto:{contact.Email}")" Class="more" Margin="Margin.Is2.FromTop">
-                        @contact.Email <Icon aria-hidden="true" Name="@MaterialIcons.ArrowOutward" />
-                    </Anchor>
+                    <ActionLink To="@($"mailto:{contact.Email}")" IconName="@MaterialIcons.ArrowOutward" Margin="Margin.Is2.FromTop">@contact.Email</ActionLink>
                 </Div>
             }
         </Column>
         <Column ColumnSize="ColumnSize.Is12.Is5.OnDesktop">
-            <Card Class="wash" Shadow="Shadow.None">
+            <Card Background="Background.Light">
                 <CardBody Padding="Padding.Is4">
                     <Heading3>Registered office</Heading3>
                     <Paragraph>Megabit d.o.o.<br />Hrvojeva 11<br />21204 Dugopolje<br />Croatia</Paragraph>
                     <Heading3 Margin="Margin.Is4.FromTop">Questions about a charge?</Heading3>
                     <Paragraph>If your receipt names Paddle, use <Anchor To="https://paddle.net/">Paddle buyer support</Anchor>. For direct payments, send us the invoice reference. Keep card numbers, passwords, and private keys out of email.</Paragraph>
-                    <Anchor To="/terms#refunds" Class="more">Cancellations and refunds <Icon aria-hidden="true" Name="@MaterialIcons.ArrowForward" /></Anchor>
+                    <ActionLink To="/terms#refunds">Cancellations and refunds</ActionLink>
                 </CardBody>
             </Card>
         </Column>
