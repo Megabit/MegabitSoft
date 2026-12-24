@@ -1,16 +1,21 @@
 <Div Padding="Padding.Is5.OnY" Border="Border.Is1.OnTop">
-    <Heading2 Margin="Margin.Is2.FromBottom">Inside our products</Heading2>
-    <Paragraph>Open a screenshot to see it at full size.</Paragraph>
+    <Heading2 Margin="Margin.Is3.FromBottom">Product screenshots</Heading2>
     <Row>
         @foreach (var screen in Screens)
         {
             <Column @key="screen.File" ColumnSize="ColumnSize.Is12.Is4.OnTablet" Padding="Padding.Is2.OnY">
-                <figure>
-                    <a class="screenshot" href="@Assets[$"images/{screen.File}"]">
-                        <img src="@Assets[$"images/{screen.File}"]" alt="@screen.Description" loading="lazy" />
-                    </a>
-                    <figcaption><Strong>@screen.Product</Strong><br />@screen.Caption</figcaption>
-                </figure>
+                <Anchor Class="screenshot" To="@Assets[$"images/{screen.File}"]" Display="Display.Block"
+                        aria-label="@($"View full-size {screen.Product} screenshot. {screen.Description}")">
+                    <Figure Display="Display.Block" Margin="Margin.Is0">
+                        <Div Class="screenshot-frame">
+                            <Image Source="@Assets[$"images/{screen.File}"]" Text="@screen.Description" Loading />
+                        </Div>
+                        <FigureCaption>
+                            <Strong>@screen.Product</Strong> <Icon aria-hidden="true" Name="@MaterialIcons.ZoomIn" />
+                            <Span Display="Display.Block">@screen.Caption</Span>
+                        </FigureCaption>
+                    </Figure>
+                </Anchor>
             </Column>
         }
     </Row>
