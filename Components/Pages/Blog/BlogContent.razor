@@ -1,0 +1,187 @@
+@using Markdig.Renderers.Html
+@using Markdig.Syntax
+@using Markdig.Syntax.Inlines
+@using Tables = Markdig.Extensions.Tables
+
+<Div Class="blog-copy">@Blocks(Document)</Div>
+
+@code {
+    private RenderFragment Blocks(ContainerBlock blocks, bool compact = false) => @<text>
+        @foreach (var block in blocks)
+        {
+            @switch (block)
+            {
+                case HeadingBlock heading:
+                    <Heading Size="@((HeadingSize)(heading.Level - 1))" ElementId="@heading.TryGetAttributes()?.Id">@Inlines(heading.Inline)</Heading>
+                    break;
+                case ParagraphBlock paragraph when VideoUrl(paragraph) is string url:
+                    <Dynamic TagName="iframe" src="@url" title="YouTube video" loading="lazy" allowfullscreen="true" />
+                    break;
+                case ParagraphBlock paragraph when compact:
+                    @Inlines(paragraph.Inline)
+                    break;
+                case ParagraphBlock paragraph when paragraph == Document.FirstOrDefault() || paragraph.TryGetAttributes()?.Classes?.Contains("lead") == true:
+                    <Lead>@Inlines(paragraph.Inline)</Lead>
+                    break;
+                case ParagraphBlock paragraph:
+                    <Paragraph>@Inlines(paragraph.Inline)</Paragraph>
+                    break;
+                case QuoteBlock quote:
+                    <Blockquote>@Blocks(quote)</Blockquote>
+                    break;
+                case ListBlock { IsOrdered: true } list:
+                    <OrderedList start="@list.OrderedStart">
+                        @foreach (var item in list.OfType<ListItemBlock>())
+                        {
+                            <OrderedListItem>@Blocks(item, !list.IsLoose)</OrderedListItem>
+                        }
+                    </OrderedList>
+                    break;
+                case ListBlock list:
+                    <UnorderedList>
+                        @foreach (var item in list.OfType<ListItemBlock>())
+                        {
+                            <UnorderedListItem>@Blocks(item, !list.IsLoose)</UnorderedListItem>
+                        }
+                    </UnorderedList>
+                    break;
+                case Tables.Table table:
+                    <Table Responsive>
+                        @if (table.FirstOrDefault() is Tables.TableRow { IsHeader: true })
+                        {
+                            <TableHeader>@Rows(table, true)</TableHeader>
+                        }
+                        <TableBody>@Rows(table, false)</TableBody>
+                    </Table>
+                    break;
+                case CodeBlock snippet:
+                    <Dynamic TagName="pre"><Code>@snippet.Lines.ToString()</Code></Dynamic>
+                    break;
+                case ThematicBreakBlock:
+                    <Divider />
+                    break;
+            }
+        }
+    </text>;
+
+    private RenderFragment Rows(Tables.Table table, bool header) => @<text>
+        @foreach (var row in table.OfType<Tables.TableRow>().Where(x => x.IsHeader == header))
+        {
+            <TableRow>
+                @foreach (var (index, cell) in row.OfType<Tables.TableCell>().Index())
+                {
+                    var column = cell.ColumnIndex < 0 ? index : cell.ColumnIndex;
+                    var alignment = table.ColumnDefinitions.ElementAtOrDefault(column)?.Alignment switch
+                    {
+                        Tables.TableColumnAlign.Center => TextAlignment.Center,
+                        Tables.TableColumnAlign.Right => TextAlignment.End,
+                        _ => TextAlignment.Start
+                    };
+
+                    @if (header)
+                    {
+                        <TableHeaderCell TextAlignment="@alignment" ColumnSpan="@cell.ColumnSpan" RowSpan="@cell.RowSpan">@Blocks(cell, cell.Count == 1)</TableHeaderCell>
+                    }
+                    else
+                    {
+                        <TableRowCell TextAlignment="@alignment" ColumnSpan="@cell.ColumnSpan" RowSpan="@cell.RowSpan">@Blocks(cell, cell.Count == 1)</TableRowCell>
+                    }
+                }
+            </TableRow>
+        }
+    </text>;
+
+    private static RenderFragment Inlines(ContainerInline? content) => @<text>
+        @for (var inline = content?.FirstChild; inline != null; inline = inline.NextSibling)
+        {
+            @switch (inline)
+            {
+                case LiteralInline literal:
+                    @literal.Content.ToString()
+                    break;
+                case HtmlEntityInline entity:
+                    @entity.Transcoded.ToString()
+                    break;
+                case LineBreakInline { IsHard: true }:
+                    <Dynamic TagName="br" />
+                    break;
+                case LineBreakInline:
+                    @(" ")
+                    break;
+                case CodeInline snippet:
+                    <Code>@snippet.Content</Code>
+                    break;
+                case LinkInline link when string.IsNullOrEmpty(link.Url):
+                    @Inlines(link)
+                    break;
+                case LinkInline { IsImage: true } image:
+                    <Image Source="@image.Url" Text="@ImageText(image)" Loading title="@image.Title" />
+                    break;
+                case LinkInline link:
+                    <Anchor To="@link.Url" Title="@link.Title">@Inlines(link)</Anchor>
+                    break;
+                case AutolinkInline link:
+                    <Anchor To="@(link.IsEmail ? "mailto:" + link.Url : link.Url)">@link.Url</Anchor>
+                    break;
+                case EmphasisInline { DelimiterChar: '~', DelimiterCount: 2 } deleted:
+                    <Dynamic TagName="del">@Inlines(deleted)</Dynamic>
+                    break;
+                case EmphasisInline { DelimiterChar: '~' } subscript:
+                    <Dynamic TagName="sub">@Inlines(subscript)</Dynamic>
+                    break;
+                case EmphasisInline { DelimiterChar: '^' } superscript:
+                    <Dynamic TagName="sup">@Inlines(superscript)</Dynamic>
+                    break;
+                case EmphasisInline { DelimiterChar: '=' } marked:
+                    <Dynamic TagName="mark">@Inlines(marked)</Dynamic>
+                    break;
+                case EmphasisInline { DelimiterChar: '+' } inserted:
+                    <Dynamic TagName="ins">@Inlines(inserted)</Dynamic>
+                    break;
+                case EmphasisInline { DelimiterCount: 2 } strong:
+                    <Strong>@Inlines(strong)</Strong>
+                    break;
+                case EmphasisInline emphasis:
+                    <Dynamic TagName="em">@Inlines(emphasis)</Dynamic>
+                    break;
+                case ContainerInline container:
+                    @Inlines(container)
+                    break;
+                default:
+                    @inline.ToString()
+                    break;
+            }
+        }
+    </text>;
+
+    private static string ImageText(LinkInline image)
+    {
+        return string.Concat(image.Descendants<Markdig.Syntax.Inlines.Inline>().Select(x => x switch
+        {
+            LiteralInline literal => literal.Content.ToString(),
+            HtmlEntityInline entity => entity.Transcoded.ToString(),
+            CodeInline code => code.Content,
+            LineBreakInline => " ",
+            _ => ""
+        }));
+    }
+
+    private static string? VideoUrl(ParagraphBlock paragraph)
+    {
+        if (paragraph.Inline?.FirstChild is not LiteralInline { NextSibling: null } literal)
+            return null;
+
+        var text = literal.Content.ToString().Trim();
+
+        if (!text.StartsWith("{% youtube ", StringComparison.Ordinal) || !text.EndsWith("%}", StringComparison.Ordinal))
+            return null;
+
+        var id = text[11..^2].Trim();
+
+        return id.Length == 11 && id.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_')
+            ? $"https://www.youtube-nocookie.com/embed/{id}"
+            : null;
+    }
+
+    [Parameter, EditorRequired] public MarkdownDocument Document { get; set; } = null!;
+}

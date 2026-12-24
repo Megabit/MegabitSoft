@@ -18,7 +18,7 @@ For custom development, Blazorise integration, or training, see [our services](h
 
 ## How it’s built
 
-We built the website with .NET 10, Blazor, and our own Blazorise components. It follows your device’s light or dark appearance.
+We built the website with .NET 11, Blazor, and our own Blazorise components. It follows your device’s light or dark appearance.
 
 ## Where to find things
 
@@ -29,13 +29,21 @@ The [Components](Components) folder contains the website.
 - [Sections](Components/Sections) contains blocks such as product lists, customer stories, and case studies.
 - [Shared](Components/Shared) holds smaller pieces such as page introductions and links.
 
-Each [blog post](Components/Pages/Blog/Posts) keeps its story, title, date, and preview together. To add a story, copy an existing post, update its details and URL, then add it to the [blog index](Components/Pages/Blog/BlogIndex.razor) and [sitemap](wwwroot/sitemap.xml).
+## Publishing stories
+
+Write posts in [MegabitSoft.Articles](https://github.com/stsrki/MegabitSoft.Articles). Its build produces a version file, an index and a ZIP of Markdown posts under `runtime/`. The [blog provider](Articles/BlogProvider.cs) loads the bundle and the [blog components](Components/Pages/Blog) render it with Blazorise. The listing, [RSS feed](https://megabitsoft.com/feed.rss) and [sitemap](https://megabitsoft.com/sitemap.xml) update together. Both `blog/` and `news/` posts appear under `/blog/`.
+
+For local previews, keep the articles checkout beside this repository or set `Blog__LocalPath` to its location. In the articles checkout, run `npm ci` once and `npm run build:index` after edits. Development checks for a new bundle every five seconds. Reload [the blog](http://localhost:5252/blog) to see your changes. If the checkout is absent, the site reads from GitHub.
+
+Production checks the public `master` branch every ten minutes. A failed refresh leaves the previous bundle in memory. For immediate updates, set `Blog__RuntimeRefreshSecret` on the website and use the same value for the articles repository’s `BLOG_REFRESH_SECRET` Actions secret. Set `BLOG_REFRESH_URL` to `https://megabitsoft.com/api/blog/refresh`. The endpoint stays disabled without a secret.
 
 ## Preview the website
 
-With the .NET 10 SDK installed, open a terminal in the project folder and run `dotnet run`. Then visit [localhost:5252](http://localhost:5252) in your browser.
+With the .NET 11 SDK installed, open a terminal in the project folder and run `dotnet run`. Then visit [localhost:5252](http://localhost:5252) in your browser.
 
 Press `Ctrl+C` in the terminal to stop the preview.
+
+Run `dotnet test MegabitSoft.slnx` to check the blog against a temporary local bundle.
 
 ## Copyright
 

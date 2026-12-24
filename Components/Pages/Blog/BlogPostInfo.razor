@@ -1,0 +1,29 @@
+@using System.Globalization
+
+<Div Class="blog-meta" Flex="Flex.AlignItems.Center.Wrap">
+    @if (Post.Category != null)
+    {
+        <Span TextWeight="TextWeight.SemiBold" TextColor="TextColor.Primary">@Post.Category</Span>
+    }
+    @if (Post.AuthorName != null)
+    {
+        <Span Flex="Flex.AlignItems.Center" Gap="Gap.Is1">
+            @if (Post.AuthorImage != null)
+            {
+                <Image Source="@Post.AuthorImage" Text="" Width="Width.Px(24)" Height="Height.Px(24)" />
+            }
+            @Post.AuthorName
+        </Span>
+    }
+    <Dynamic TagName="time" datetime="@Post.PostedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">
+        @Post.PostedOn.ToString("d MMMM yyyy", CultureInfo.InvariantCulture)
+    </Dynamic>
+    @if (Post.ReadTime != null)
+    {
+        <Span>@Post.ReadTime read</Span>
+    }
+</Div>
+
+@code {
+    [Parameter, EditorRequired] public BlogPost Post { get; set; } = null!;
+}

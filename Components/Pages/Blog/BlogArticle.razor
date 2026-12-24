@@ -1,20 +1,56 @@
-<SiteTitle Title="@Post.Title" Description="@Summary" Path="@Post.Path" IsArticle />
+@page "/blog/{*Permalink}"
+@using MegabitSoft.Components.Pages.Errors
+@inject BlogProvider Provider
 
-<Container Padding="Padding.Is5.OnY">
-    <article class="post">
-        <Anchor To="/blog">Company blog</Anchor>
-        <Heading1 Margin="Margin.Is3.OnY">@Post.Title</Heading1>
-        <Small>Megabit · <time datetime="@Post.IsoDate">@Post.DisplayDate</time></Small>
-        <Paragraph Class="intro" Margin="Margin.Is4.OnY">@Summary</Paragraph>
-        @ChildContent
-        <Div Border="Border.Is1.OnTop" Padding="Padding.Is4.FromTop" Margin="Margin.Is5.FromTop">
-            <ActionLink To="/blog">More stories from Megabit</ActionLink>
-        </Div>
-    </article>
-</Container>
+@if (post != null)
+{
+    <SiteTitle Title="@post.Title" Description="@(post.Summary ?? post.Title)" Path="@post.Path" IsArticle
+               CanonicalUrl="@post.Canonical" ImageUrl="@post.ShareImage" ImageTitle="@(post.ImageTitle ?? post.Title)" />
+
+    <Container Padding="Padding.Is5.OnY">
+        <Dynamic TagName="article" class="post">
+            <Anchor To="/blog">Company blog</Anchor>
+            <Heading1 Margin="Margin.Is3.OnY">@post.Title</Heading1>
+            <BlogPostInfo Post="post" />
+            @if (post.ImageUrl != null)
+            {
+                <Image Source="@post.ImageUrl" Text="@(post.ImageTitle ?? post.Title)" Class="blog-cover" Margin="Margin.Is4.FromTop" />
+            }
+            <BlogContent Document="@post.Document" />
+            <Div Border="Border.Is1.OnTop" Padding="Padding.Is4.FromTop" Margin="Margin.Is5.FromTop">
+                <ActionLink To="/blog">More stories from Megabit</ActionLink>
+            </Div>
+        </Dynamic>
+    </Container>
+}
+else if (unavailable)
+{
+    <PageTitle>Story temporarily unavailable | Megabit</PageTitle>
+    <Container Padding="Padding.Is5.OnY">
+        <Heading1>Story temporarily unavailable</Heading1>
+        <Paragraph>Please try again in a few minutes.</Paragraph>
+        <Anchor To="/">Return to Megabit</Anchor>
+    </Container>
+}
+else
+{
+    <NotFound />
+}
 
 @code {
-    [Parameter, EditorRequired] public BlogPost Post { get; set; } = default!;
-    [Parameter, EditorRequired] public string Summary { get; set; } = "";
-    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Permalink { get; set; } = "";
+    [CascadingParameter] private HttpContext Context { get; set; } = null!;
+
+    private BlogPost? post;
+    private bool unavailable;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var posts = await Provider.GetPostsAsync(Context.RequestAborted);
+        unavailable = posts == null;
+        var path = "/blog/" + Permalink.TrimEnd('/');
+        post = posts?.FirstOrDefault(item => item.Path.Equals(path, StringComparison.OrdinalIgnoreCase));
+        if (post == null)
+            Context.Response.StatusCode = unavailable ? StatusCodes.Status503ServiceUnavailable : StatusCodes.Status404NotFound;
+    }
 }

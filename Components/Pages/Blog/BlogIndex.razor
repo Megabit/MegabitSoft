@@ -1,30 +1,97 @@
 @page "/blog"
+@inject BlogProvider Provider
+@inject NavigationManager Navigation
 
-<SiteTitle Title="Company blog" Path="/blog"
+<SiteTitle Title="Company blog" Path="/blog" NoIndex="@(Search != null || Category != null)"
            Description="Stories from Megabit about the people behind Blazorise and the Croatian businesses we build Mink and Kasa for." />
 
-<Container>
+<Container Class="blog" Padding="Padding.Is5.FromBottom">
     <Intro Label="Company blog" Title="Stories from Megabit">
         How we got started in Croatia, what we build and who we build it for.
     </Intro>
-    @foreach (var post in Articles)
+    @if (posts == null)
     {
-        <article @key="post.Path">
-            <Div Padding="Padding.Is5.OnY" Border="Border.Is1.OnTop">
-                <Small TextColor="TextColor.Primary">@post.Category · <time datetime="@post.IsoDate">@post.DisplayDate</time></Small>
-                <Heading2 Margin="Margin.Is2.OnY">@post.Title</Heading2>
-                <Paragraph>@post.Excerpt</Paragraph>
-                <ActionLink To="@post.Path">@post.LinkText</ActionLink>
+        <Paragraph>The blog is temporarily unavailable. <Anchor To="/blog">Try again</Anchor></Paragraph>
+    }
+    else if (posts.Count == 0)
+    {
+        <Paragraph>Our first stories are coming soon.</Paragraph>
+    }
+    else
+    {
+        @if (posts.Count > 1 || Search != null || Category != null)
+        {
+            <Div Class="blog-filters" Flex="Flex.AlignItems.Center.JustifyContent.Between.Wrap" Gap="Gap.Is3" Padding="Padding.Is3.OnY">
+                <Div role="navigation" aria-label="Blog categories" Flex="Flex.AlignItems.Center.Wrap" Gap="Gap.Is3">
+                    <Anchor To="@CategoryLink(null)" aria-current="@(Category == null ? "page" : null)">All stories</Anchor>
+                    @foreach (var category in posts.Select(post => post.Category).OfType<string>().Distinct())
+                    {
+                        <Anchor To="@CategoryLink(category)" aria-current="@(Category == category ? "page" : null)">@category</Anchor>
+                    }
+                </Div>
+                <Form action="/blog" method="get" role="search" Flex="Flex.AlignItems.Center" Gap="Gap.Is2">
+                    @if (Category != null)
+                    {
+                        <Dynamic TagName="input" type="hidden" name="category" value="@Category" />
+                    }
+                    <TextInput Name="q" Value="@Search" aria-label="Search stories" Placeholder="Search stories" />
+                    <Button Color="Color.Dark" Type="ButtonType.Submit">Search</Button>
+                </Form>
             </Div>
-        </article>
+        }
+        @foreach (var post in results)
+        {
+            <Dynamic TagName="article" @key="post.Path">
+                <Div Class="blog-entry" Padding="Padding.Is5.OnY" Border="Border.Is1.OnTop">
+                    <Div>
+                        <BlogPostInfo Post="post" />
+                        <Heading2 Margin="Margin.Is3.OnY">@post.Title</Heading2>
+                        @if (post.Summary != null)
+                        {
+                            <Paragraph>@post.Summary</Paragraph>
+                        }
+                        <ActionLink To="@post.Path" Stretched>@(post.LinkText ?? "Read the story")</ActionLink>
+                    </Div>
+                    @if (post.ImageUrl != null)
+                    {
+                        <Image Source="@post.ImageUrl" Text="@(post.ImageTitle ?? post.Title)" Class="blog-cover" Loading />
+                    }
+                </Div>
+            </Dynamic>
+        }
+        @if (results.Length == 0)
+        {
+            <Paragraph Margin="Margin.Is4.OnY">No stories match these filters. <Anchor To="/blog">Show all stories</Anchor></Paragraph>
+        }
     }
 </Container>
 <ContactBanner />
 
 @code {
-    private static readonly BlogPost[] Articles =
-    [
-        Posts.HowBlazoriseBegan.Post,
-        Posts.MinkAndKasa.Post
-    ];
+    [CascadingParameter] private HttpContext Context { get; set; } = null!;
+    [SupplyParameterFromQuery(Name = "category")] private string? Category { get; set; }
+    [SupplyParameterFromQuery(Name = "q")] private string? Search { get; set; }
+
+    private IReadOnlyList<BlogPost>? posts;
+    private BlogPost[] results = [];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        posts = await Provider.GetPostsAsync(Context.RequestAborted);
+        if (posts == null)
+        {
+            Context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+            return;
+        }
+
+        var term = Search?.Trim();
+        results = posts.Where(post => Category == null || post.Category == Category)
+            .Where(post => string.IsNullOrEmpty(term) || post.Title.Contains(term, StringComparison.OrdinalIgnoreCase)
+                || post.Slug.Replace('-', ' ').Contains(term, StringComparison.OrdinalIgnoreCase)
+                || post.Summary?.Contains(term, StringComparison.OrdinalIgnoreCase) == true)
+            .OrderByDescending(post => post.Pinned)
+            .ToArray();
+    }
+
+    private string CategoryLink(string? category) => Navigation.GetUriWithQueryParameter("category", category);
 }

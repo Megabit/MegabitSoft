@@ -2,14 +2,21 @@
 <HeadContent>
     <meta name="description" content="@Description" />
     <link rel="canonical" href="@Canonical" />
+    @if (NoIndex)
+    {
+        <meta name="robots" content="noindex,follow" />
+    }
     <meta property="og:site_name" content="Megabit" />
     <meta property="og:type" content="@(IsArticle ? "article" : "website")" />
     <meta property="og:url" content="@Canonical" />
     <meta property="og:title" content="@Title" />
     <meta property="og:description" content="@Description" />
     <meta property="og:image" content="@ShareImage" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    @if (ImageUrl == null)
+    {
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+    }
     <meta property="og:image:alt" content="@ShareImageAlt" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@Title" />
@@ -23,10 +30,14 @@
     [Parameter, EditorRequired] public string Description { get; set; } = "";
     [Parameter, EditorRequired] public string Path { get; set; } = "";
     [Parameter] public bool IsArticle { get; set; }
+    [Parameter] public bool NoIndex { get; set; }
+    [Parameter] public string? CanonicalUrl { get; set; }
+    [Parameter] public string? ImageUrl { get; set; }
+    [Parameter] public string? ImageTitle { get; set; }
 
     private const string Origin = "https://megabitsoft.com";
-    private string Canonical => Origin + Path;
+    private string Canonical => CanonicalUrl ?? Origin + Path;
     private bool IsBlog => Path == "/blog" || IsArticle;
-    private string ShareImage => Origin + (IsBlog ? "/images/blog-share.png" : "/images/megabit-share.png");
-    private string ShareImageAlt => IsBlog ? "Stories from Megabit" : "Megabit — software for developers and businesses";
+    private string ShareImage => ImageUrl ?? Origin + (IsBlog ? "/images/blog-share.png" : "/images/megabit-share.png");
+    private string ShareImageAlt => ImageTitle ?? (IsBlog ? "Stories from Megabit" : "Megabit — software for developers and businesses");
 }

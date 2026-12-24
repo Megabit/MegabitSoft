@@ -1,6 +1,7 @@
 using Blazorise;
 using Blazorise.Icons.Material;
 using Blazorise.Material;
+using MegabitSoft.Articles;
 using MegabitSoft.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,14 @@ builder.Services.AddRazorComponents()
 builder.Services.AddBlazorise()
     .AddMaterialProviders()
     .AddMaterialIcons();
+builder.Services.AddHttpClient("Blog", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.MaxResponseContentBufferSize = BlogSource.MaxBytes;
+});
+builder.Services.AddSingleton<BlogSource>();
+builder.Services.AddSingleton<BlogProvider>();
+builder.Services.AddHostedService(services => services.GetRequiredService<BlogProvider>());
 
 var app = builder.Build();
 
@@ -24,6 +33,7 @@ app.UseHttpsRedirection();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+app.MapBlogEndpoints();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

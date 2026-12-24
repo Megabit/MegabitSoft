@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="MegabitSoft.csproj" />
+  <Project Path="Tests/MegabitSoft.Tests.csproj" />
 </Solution>
